@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# An account's cookies: never in git
+cookies.txt
+
+# The shared library and the paired devices (the user's data)
+data/
+
+# ffmpeg.exe and qjs.exe, for the server that goes in the app
+packaging/tools/
