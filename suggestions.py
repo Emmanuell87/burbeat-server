@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """YouTube Music search suggestions: the text completions plus the songs
 YouTube Music shows next to them.
 

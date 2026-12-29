@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """Pairing a device with the PC: the PC shows a 6-digit code for a few
 minutes; a device that sends it gets its own key (kept only as a hash), sent
 with every library request afterwards. The PC itself needs none: a request

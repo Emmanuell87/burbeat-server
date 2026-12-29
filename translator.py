@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """Turns a song's lines into another language.
 
 The engine is [google], the only one for now: its result is literal, as any

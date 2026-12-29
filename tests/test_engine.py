@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """Updating yt-dlp in the server that comes with the app."""
 
 import hashlib

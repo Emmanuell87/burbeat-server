@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """Letting the user's phone in from the home network.
 
 Off until the PC's app turns it on. The server inside the app only listens

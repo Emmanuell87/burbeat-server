@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """Asking for timed lyrics leaves the other requests alone."""
 
 import threading

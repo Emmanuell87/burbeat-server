@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """Streaming: a song's audio, served while it arrives from YouTube.
 
 The server fetches the audio in bounded ``Range`` pieces into a cache file,

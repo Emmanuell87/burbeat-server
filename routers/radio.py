@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """``/radio/{video_id}``: songs like the one given, to play after it.
 
 What YouTube Music lines up after a song (its "Up next" list): the same

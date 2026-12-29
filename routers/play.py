@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """``/play``: a song's audio for the player, while it arrives from YouTube.
 
 The player opens ``/play/{video_id}?quality=high|low`` like any audio file:

@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """The development server's app (main.py runs it): the same small ffmpeg and
 QuickJS that go in the installer, so what others get is what's used here
 every day. Without them (packaging/tools isn't in git), the ones installed

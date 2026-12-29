@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """Which links the API downloads: a single YouTube / YouTube Music video.
 
 Anything else (playlists, albums, channels, other sites) is rejected before

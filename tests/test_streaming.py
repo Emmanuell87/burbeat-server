@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """/play against a fake googlevideo, with the real server running.
 
 The fake behaves like the real one where it matters: it refuses requests

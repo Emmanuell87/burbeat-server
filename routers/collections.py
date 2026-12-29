@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """A pasted link to a whole album or playlist: its name and its songs."""
 
 import asyncio

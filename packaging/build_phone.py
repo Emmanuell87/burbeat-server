@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """The server for the phone, to go inside an Android app.
 
     python packaging/build_phone.py <out> --python <folder>

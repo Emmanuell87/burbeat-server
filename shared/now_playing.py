@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """What each device is playing, so another can continue it ("Continue
 here"): the song, where it was, whether it plays, and the queue. Kept in
 memory: it only matters while the devices are in use.

@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """A song's lyrics as YouTube Music has them (from LyricFind, Musixmatch...):
 the app's second source, after LRCLIB."""
 

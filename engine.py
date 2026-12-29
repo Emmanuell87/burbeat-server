@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """Keeps yt-dlp up to date in the server that comes with the app.
 
 YouTube changes every few weeks and an old yt-dlp stops working, so the

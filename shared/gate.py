@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """Who may talk to the server at all (every route, before it runs).
 
 Only the user's own devices: the PC itself, or a device paired with it

@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """Letting phones in from the home network. Nothing here listens outside
 this PC."""
 

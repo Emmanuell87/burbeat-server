@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """The shared library: pairing devices, syncing, and the PC's audio files.
 
 Everything here but pairing needs a paired device's key (Authorization:

@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """Makes the folder with the whole server that goes inside the app: its own
 Python, its packages, the code, and the programs it uses.
 

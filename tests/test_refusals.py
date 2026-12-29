@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """The sentences are yt-dlp's, as it gives them today."""
 
 import unittest

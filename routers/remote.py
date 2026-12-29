@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """Remote control between the PC and its paired devices (shared/remote)."""
 
 from __future__ import annotations

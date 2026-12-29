@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """Album artwork lookup.
 
 yt-dlp's `thumbnail` is the video thumbnail (16:9). For YouTube Music audio

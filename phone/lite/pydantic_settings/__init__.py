@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """What this server uses of pydantic-settings: values from the environment."""
 
 from __future__ import annotations

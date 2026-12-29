@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """Why YouTube didn't give a song, in one word the app can explain.
 
 yt-dlp only gives YouTube's own sentence (in English, with yt-dlp's advice

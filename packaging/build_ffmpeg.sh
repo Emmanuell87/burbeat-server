@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+#
 # Makes the ffmpeg that goes with the server: only what it asks of it
 # (take the audio out of its container, measure its loudness and silence).
 # A few MB instead of 185, and LGPL: no GPL part gets in.

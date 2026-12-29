@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """Each song's loudness, so the app can play every song at the same level.
 
 Measured with ffmpeg's EBU R128 filter: the integrated loudness (LUFS, how

@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """A pasted link to an album or a playlist: which links, and its songs."""
 
 import unittest

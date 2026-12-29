@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """The server inside the app's installer: started and stopped by the app.
 
     python serve.py --data <folder> [--port N] [--with-parent]

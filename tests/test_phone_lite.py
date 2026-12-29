@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """The phone's stand-in for FastAPI and pydantic answers as they do."""
 
 import json

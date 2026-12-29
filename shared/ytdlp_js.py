@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """Gives yt-dlp the QuickJS that stays open (see js_solver)."""
 
 from __future__ import annotations

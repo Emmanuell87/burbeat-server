@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """The QuickJS that stays open, with a stand-in for QuickJS."""
 
 import sys

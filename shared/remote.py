@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """Remote control, like Spotify Connect: one device tells another what to
 play. Each open device waits for its orders (a request the PC answers as
 soon as one comes, or after a while with none), so it is reached within a

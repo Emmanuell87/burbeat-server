@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Emmanuell87
+# SPDX-License-Identifier: GPL-3.0-only
+
 """Each song's loudness, for the app to level the volume (shared/loudness)."""
 
 from __future__ import annotations
