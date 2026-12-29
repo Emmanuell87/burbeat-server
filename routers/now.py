@@ -6,9 +6,11 @@ from fastapi import APIRouter, HTTPException, Request
 
 from routers.library import _caller, devices
 from shared.now_playing import NowPlaying
+from shared.remote import Remote
 
 router = APIRouter()
 now_playing = NowPlaying()
+remote = Remote()
 
 
 def _name(caller: str) -> str:
@@ -49,4 +51,8 @@ def take(device: str, request: Request) -> dict:
     state = now_playing.take(device, _name(caller))
     if state is None:
         raise HTTPException(404, "Nothing playing there now.")
+    if state["playing"]:
+        # Any order makes a device report at once, and so hear it was taken:
+        # both would play until its next report otherwise.
+        remote.send(device, {"cmd": "report", "by": _name(caller)})
     return state

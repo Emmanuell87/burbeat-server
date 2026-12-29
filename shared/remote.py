@@ -29,12 +29,13 @@ COMMANDS = {
     "volume",  # 0.0-1.0
     "shuffle",  # on
     "repeat",  # mode
-    "jump",  # index (in the queue as reported)
-    "jump_up_next",  # index
+    "jump",  # index (in the queue as reported), id: the song there
+    "jump_up_next",  # index, id
     "load",  # songs, index, shuffled, from, from_kind
     "take_over",  # state: what the sender played, to continue there
     "add_up_next",  # song
     "play_next",  # song
+    "clear_up_next",
     "remove",  # song: it left the library, off the queue there now
     "queue_move",  # list (base | up_next), from, to, id: a row dragged
     "queue_drop",  # list, index, id: a row taken off the queue
@@ -74,6 +75,8 @@ def clean_order(order) -> dict | None:
         out["mode"] = mode
     elif cmd in ("jump", "jump_up_next"):
         out["index"] = _int(order.get("index"))
+        if (song_id := _text(order.get("id"), 64)) is not None:
+            out["id"] = song_id
     elif cmd == "load":
         songs = clean_list(order.get("songs"))
         if not songs:

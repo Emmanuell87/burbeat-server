@@ -1,7 +1,11 @@
 """Continue on another device what one is playing."""
 
+import asyncio
 import unittest
+from unittest.mock import patch
 
+from routers import now as route
+from routers import remote as remote_route
 from shared.now_playing import OFFER_SECONDS, STILL_PLAYING_SECONDS, NowPlaying
 
 
@@ -75,6 +79,20 @@ class NowPlayingTest(unittest.TestCase):
         self.assertEqual(self.play(), {"taken_by": "Galaxy"})
         self.assertIsNone(self.now.take("nobody", "Galaxy"))
 
+    def test_paused_when_taken_its_next_play_is_not_stopped(self):
+        self.play(playing=False)
+        self.assertIsNotNone(self.now.take("pc", "Galaxy"))
+        self.assertEqual(self.now.others("other"), [])
+        self.clock.now += 5
+        self.assertEqual(self.play(), {"taken_by": None})
+        self.assertEqual(len(self.now.others("phone")), 1)  # and it's offered
+
+    def test_closed_after_being_taken_it_is_not_stopped_later(self):
+        self.play()
+        self.now.take("pc", "Galaxy")
+        self.clock.now += STILL_PLAYING_SECONDS + 1
+        self.assertEqual(self.play(), {"taken_by": None})
+
     def test_nothing_playing_clears_it(self):
         self.play()
         self.now.report("pc", "Desk", {"song": None})
@@ -90,6 +108,57 @@ class NowPlayingTest(unittest.TestCase):
         [s] = self.now.others("phone")
         self.assertEqual(len(s["queue"]), 1)
         self.assertEqual(s["index"], 0)
+
+
+class Asked:
+    """A request from [caller] with [body]."""
+
+    def __init__(self, caller, body=None):
+        self.caller = caller
+        self.body = body
+
+    async def json(self):
+        return self.body
+
+
+class TakingItRoutes(unittest.TestCase):
+    """As the devices ask for it: who plays stops at once, who was paused
+    isn't stopped later."""
+
+    def setUp(self):
+        for where in (route, remote_route):
+            for name, fake in (("_caller", lambda r: r.caller), ("_name", str)):
+                p = patch.object(where, name, fake)
+                p.start()
+                self.addCleanup(p.stop)
+        for d in ("pc", "phone"):
+            route.now_playing.forget(d)
+            route.remote.take(d)
+            self.addCleanup(route.now_playing.forget, d)
+
+    def report(self, device, playing):
+        state = {"song": song(1), "position": 5000, "playing": playing, "queue": [song(1)]}
+        return asyncio.run(route.report(Asked(device, state)))
+
+    def orders(self, device):
+        return asyncio.run(remote_route.orders(Asked(device), wait=0))["orders"]
+
+    def test_who_plays_hears_it_at_once(self):
+        for one, other in (("pc", "phone"), ("phone", "pc")):
+            self.orders(one)  # open: it waits for orders
+            self.report(one, True)
+            route.take(one, Asked(other))
+            self.assertEqual(self.orders(one), [{"cmd": "report", "by": other}])
+            self.assertEqual(self.report(one, True), {"taken_by": other})
+            self.assertEqual(self.report(one, True), {"taken_by": None})
+            route.now_playing.forget(one)
+
+    def test_who_was_paused_plays_again_undisturbed(self):
+        self.orders("pc")
+        self.report("pc", False)
+        route.take("pc", Asked("phone"))
+        self.assertEqual(self.orders("pc"), [])
+        self.assertEqual(self.report("pc", True), {"taken_by": None})
 
 
 if __name__ == "__main__":

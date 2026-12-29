@@ -8,11 +8,10 @@ import time
 from fastapi import APIRouter, HTTPException, Request
 
 from routers.library import _caller, devices
-from routers.now import _name, now_playing
-from shared.remote import Remote, clean_order
+from routers.now import _name, now_playing, remote
+from shared.remote import clean_order
 
 router = APIRouter()
-remote = Remote()
 
 # How long a device's request for orders (or for another's state) is held
 # when nothing comes: under the app's own time limit for it.

@@ -3,8 +3,8 @@ here"): the song, where it was, whether it plays, and the queue. Kept in
 memory: it only matters while the devices are in use.
 
 Each device sends its state while it plays (and when it changes). Another
-device that continues it marks it as taken: the first one hears it on its
-next report and pauses.
+device that continues it marks it as taken: the first one, if it was
+playing, hears it on its next report and pauses.
 """
 
 from __future__ import annotations
@@ -102,7 +102,9 @@ class NowPlaying:
         with self._lock:
             self._versions[device] = self._versions.get(device, 0) + 1
             old = self._states.get(device, {})
-            taken = old.get("taken_by")
+            # Heard too late, it would stop music started after it.
+            late = now - old.get("taken_at", now) > STILL_PLAYING_SECONDS
+            taken = None if late else old.get("taken_by")
             if clean is None:
                 self._states.pop(device, None)
                 return {"taken_by": taken}
@@ -140,15 +142,20 @@ class NowPlaying:
 
     def take(self, device: str, by: str) -> dict | None:
         """[by] continues [device]'s music: its state (as it is now), and
-        [device] will be told to pause. None if there's nothing to take."""
+        [device] will be told to pause if it plays. None if there's nothing
+        to take."""
         now = self.clock()
         with self._lock:
             s = self._states.get(device)
             live = self._live(s, now) if s else None
             if live is None:
                 return None
-            s["taken_by"] = by
-            s["playing"] = False
+            if live["playing"]:
+                s.update(taken_by=by, taken_at=now, playing=False)
+            else:
+                # Nothing to pause there: told later, it would stop what is
+                # played there next.
+                del self._states[device]
             self._versions[device] = self._versions.get(device, 0) + 1
             return live
 

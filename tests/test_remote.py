@@ -28,9 +28,14 @@ class CleanOrderTest(unittest.TestCase):
 
     def test_only_what_a_command_uses_is_kept(self):
         self.assertEqual(clean_order({"cmd": "pause", "extra": "x"}), {"cmd": "pause"})
+        self.assertEqual(clean_order({"cmd": "clear_up_next"}), {"cmd": "clear_up_next"})
         self.assertEqual(clean_order({"cmd": "seek", "ms": 61000, "x": 1}), {"cmd": "seek", "ms": 61000})
         self.assertEqual(clean_order({"cmd": "volume", "value": 3}), {"cmd": "volume", "value": 1.0})
         self.assertEqual(clean_order({"cmd": "jump", "index": -4}), {"cmd": "jump", "index": 0})
+        self.assertEqual(
+            clean_order({"cmd": "jump_up_next", "index": 1, "id": "id2", "x": 1}),
+            {"cmd": "jump_up_next", "index": 1, "id": "id2"},
+        )
         self.assertEqual(clean_order({"cmd": "remove", "song": song(3), "x": 1})["song"]["id"], "id3")
         self.assertIsNone(clean_order({"cmd": "remove"}))
         moved = clean_order({"cmd": "queue_move", "list": "base", "from": 3, "to": 1, "id": "id3", "x": 1})
