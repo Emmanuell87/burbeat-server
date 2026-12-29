@@ -1,5 +1,6 @@
 import logging
 import re
+from contextlib import asynccontextmanager
 
 import yt_dlp
 import uvicorn
@@ -11,6 +12,7 @@ from routers.collections import router as collections_router
 from routers.download import router as download_router
 from routers.library import devices as library_devices
 from routers.library import router as library_router
+from routers.library import sharing
 from routers.loudness import router as loudness_router
 from routers.lyrics import router as lyrics_router
 from routers.now import router as now_router
@@ -39,17 +41,29 @@ class _HideKeys(logging.Filter):
 
 logging.getLogger("uvicorn.access").addFilter(_HideKeys())
 
+
+@asynccontextmanager
+async def _shared(_):
+    """While it's on, phones at home come in if they could before (never on
+    a phone: its FastAPI leaves this out)."""
+    await sharing.start()
+    yield
+    sharing.stop()
+
+
 # No documentation pages: nothing about the API is shown to anyone.
-app = FastAPI(title="Burbeat API", docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(
+    title="Burbeat API", docs_url=None, redoc_url=None, openapi_url=None, lifespan=_shared
+)
 
 # No CORS either: web pages must never reach the server (see shared/gate.py).
-_gate = Gate(library_devices, own_key=settings.own_key or None)
+_gate = Gate(library_devices, own_key=settings.own_key or None, lets_in=sharing.lets_in)
 
 
 @app.middleware("http")
 async def only_my_devices(request: Request, call_next):
     """Every request passes the gate first: the PC itself or a paired
-    device, over Tailscale, never a browser."""
+    device, never a browser."""
     decision = _gate.decide(
         client=request.client.host if request.client else None,
         method=request.method,

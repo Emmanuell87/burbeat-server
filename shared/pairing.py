@@ -79,6 +79,15 @@ class Devices:
             self._code = _Code(f"{secrets.randbelow(10**6):06d}", self.clock() + CODE_SECONDS)
             return self._code.value, CODE_SECONDS
 
+    def showing_code(self) -> bool:
+        """Whether there's a code a device could pair with now."""
+        with self._lock:
+            return self._code is not None and self.clock() <= self._code.expires
+
+    def key_hashes(self) -> list[str]:
+        with self._lock:
+            return [d["key"] for d in self._load()["devices"]]
+
     def pair(self, code: str, name: str) -> tuple[str, str]:
         """Checks [code]; returns the new device's (id, key)."""
         code = "".join(c for c in code if c.isdigit())

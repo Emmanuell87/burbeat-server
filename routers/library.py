@@ -7,6 +7,8 @@ unpairing devices, and saying where the PC's files are: the PC only.
 
 from __future__ import annotations
 
+import asyncio
+
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
@@ -15,11 +17,15 @@ from config import settings
 from routers.download import media_type
 from shared.library_store import ChangeError, LibraryStore
 from shared.pairing import Devices, PairingError, is_local
+from shared.sharing import Sharing
 
 router = APIRouter()
 
 devices = Devices(settings.data_dir / "devices.json")
 store = LibraryStore(settings.data_dir / "library.db")
+sharing = Sharing(
+    settings.data_dir / "sharing.json", devices, host=settings.host, port=settings.port
+)
 
 
 def _caller(request: Request) -> str:
@@ -46,6 +52,10 @@ class PairRequest(BaseModel):
     name: str = "Phone"
 
 
+class SharingRequest(BaseModel):
+    on: bool
+
+
 class SyncRequest(BaseModel):
     since: int = 0
     songs: list[dict] = []
@@ -60,6 +70,30 @@ class SyncRequest(BaseModel):
 
 class RenameRequest(BaseModel):
     name: str
+
+
+def _shareable(request: Request) -> None:
+    _pc_only(request)
+    if settings.own_key:  # a phone's own server
+        raise HTTPException(404, "Only a PC shares its library.")
+
+
+@router.get("/sharing")
+def get_sharing(request: Request) -> dict:
+    """Whether phones may come in from the home network, and where the PC
+    is for them."""
+    _shareable(request)
+    return sharing.state()
+
+
+@router.put("/sharing")
+async def set_sharing(req: SharingRequest, request: Request) -> dict:
+    _shareable(request)
+    try:
+        await sharing.set(req.on)
+    except OSError as e:
+        raise HTTPException(503, f"Couldn't share it: {e}") from e
+    return await asyncio.to_thread(sharing.state)
 
 
 @router.post("/pair/code")
@@ -80,12 +114,17 @@ def pair(req: PairRequest) -> dict:
 
 @router.get("/pair/check")
 def pair_check(request: Request) -> dict:
-    """Who's asking; a paired device also gets its own pairing and what
-    the PC said about itself."""
+    """Who's asking; a paired device also gets its own pairing, what the PC
+    said about itself, and every address to look for it at."""
     caller = _caller(request)
     if caller == "pc":
         return {"device": "pc"}
-    return {"device": caller, "me": devices.get(caller), "pc": devices.pc()}
+    return {
+        "device": caller,
+        "me": devices.get(caller),
+        "pc": devices.pc(),
+        "addresses": sharing.addresses(),
+    }
 
 
 @router.get("/pair/devices")

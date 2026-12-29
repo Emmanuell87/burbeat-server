@@ -30,17 +30,19 @@ others in `config.py`.
 Every request goes through `shared/gate.py`, which lets in:
 
 - the PC it runs on;
-- devices paired with it (with a code the PC shows, good for five minutes), and
-  only over [Tailscale](https://tailscale.com/).
+- devices paired with it (with a code the PC shows, good for five minutes), over
+  [Tailscale](https://tailscale.com/) or, once the app turns on *Share with my
+  phone*, from the home network (`shared/sharing.py`).
 
-It refuses the rest: other devices on the same Wi-Fi, web pages, even ones open
+It refuses the rest: devices that aren't paired, web pages, even ones open
 on the same PC, and addresses that try too many wrong keys. Still, don't open
 its port to the internet.
 
 ## Inside the app
 
 `serve.py` is the same server for the copy that goes in the app: it only listens
-on the device itself, sleeps while nothing is asked, and closes with the app.
+on the device itself (and on the home network, once it's shared with a phone),
+sleeps while nothing is asked, and closes with the app.
 
 It keeps yt-dlp up to date by itself: every twelve hours it looks on PyPI for a
 newer one, checks it against the SHA-256 published there, tries it apart, and

@@ -3,7 +3,8 @@
     python serve.py --data <folder> [--port N] [--with-parent]
 
 Unlike main.py (development, or a server left on by itself) it only answers
-this PC, keeps everything it writes in --data, and with --with-parent goes
+this PC, until the app shares the library with a phone (shared/sharing.py),
+keeps everything it writes in --data, and with --with-parent goes
 away with the app: the app holds its standard input open, and however the
 app ends, it closes.
 """
@@ -142,6 +143,24 @@ def quiet_server(config):
     return Quiet(config)
 
 
+async def serve_also(server, listening):
+    """[server], a uvicorn one that's on, answers here too."""
+    import asyncio
+
+    config = server.config
+
+    def connection():
+        return config.http_protocol_class(
+            config=config,
+            server_state=server.server_state,
+            app_state=server.lifespan.state,
+        )
+
+    return await asyncio.get_running_loop().create_server(
+        connection, sock=listening, backlog=config.backlog
+    )
+
+
 def main() -> None:
     args = _arguments()
     app_end = _take_streams() if args.with_parent else None
@@ -167,7 +186,7 @@ def _serve(args: argparse.Namespace, app_end: int | None) -> None:
     solver = ytdlp_js.install(args.data / "player")
 
     from config import settings
-    from main import app
+    from main import app, sharing
 
     server = quiet_server(
         uvicorn.Config(
@@ -178,6 +197,7 @@ def _serve(args: argparse.Namespace, app_end: int | None) -> None:
             timeout_graceful_shutdown=2,
         )
     )
+    sharing.serve = lambda listening: serve_also(server, listening)
     if app_end is not None:
         _leave_with_parent(server, app_end)
     if solver is not None:
